@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "bananaclient",
+  "version": "${version}",
+  "name": "Bananaclient",
+  "description": "A modular client-side Minecraft utility mod.",
+  "authors": ["Bananaclient Team"],
+  "contact": {
+    "sources": "https://github.com/"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.bananaclient.BananaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": ">=0.161.2"
+  }
+}
