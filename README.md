@@ -51,3 +51,21 @@ This is a client-side mod. Server rules and anti-cheat systems still apply; clie
 ## License
 
 MIT
+
+
+## Keybinds
+
+The current build registers these entries under **Options -> Controls -> Key Binds -> Bananaclient**:
+
+| Module | Default key |
+| --- | --- |
+| Toggle ESP | J |
+| Toggle X-Ray | X |
+| Toggle Freecam | F |
+
+Change them in Minecraft's normal Controls screen. These keybinds currently toggle the module state and log ON/OFF in the game log. The ESP, X-Ray, and Freecam feature implementations are still placeholders.
+
+
+## Opening the GUI
+
+Press **Right Shift** in-game to open the Bananaclient screen. The screen has buttons for toggling ESP, X-Ray, and Freecam module states. You can change the GUI key in **Options -> Controls -> Key Binds -> Bananaclient**.

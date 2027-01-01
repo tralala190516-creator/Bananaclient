@@ -12,5 +12,6 @@ public final class BananaClient implements ClientModInitializer {
     public void onInitializeClient() {
         LOGGER.info("Bananaclient loaded. Welcome to the banana gang!");
         ModuleRegistry.registerDefaults();
+        ClientKeybinds.register();
     }
 }
