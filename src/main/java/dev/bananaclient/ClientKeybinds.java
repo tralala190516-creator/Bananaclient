@@ -5,11 +5,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
 
-/**
- * Keybinds appear under Options -> Controls -> Key Binds -> Bananaclient.
- * Right Shift opens the Bananaclient GUI.
- */
+/** Keybinds for opening the GUI and toggling modules. */
 public final class ClientKeybinds {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(
@@ -27,35 +25,35 @@ public final class ClientKeybinds {
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bananaclient.open_gui",
                 InputConstants.Type.KEYSYM,
-                InputConstants.KEY_RIGHT_SHIFT,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
                 CATEGORY
         ));
 
         toggleEsp = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bananaclient.toggle_esp",
                 InputConstants.Type.KEYSYM,
-                InputConstants.KEY_J,
+                GLFW.GLFW_KEY_J,
                 CATEGORY
         ));
 
         toggleXray = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bananaclient.toggle_xray",
                 InputConstants.Type.KEYSYM,
-                InputConstants.KEY_X,
+                GLFW.GLFW_KEY_X,
                 CATEGORY
         ));
 
         toggleFreecam = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bananaclient.toggle_freecam",
                 InputConstants.Type.KEYSYM,
-                InputConstants.KEY_F,
+                GLFW.GLFW_KEY_F,
                 CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openGui.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new BananaclientScreen());
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new BananaclientScreen());
                 }
             }
 
