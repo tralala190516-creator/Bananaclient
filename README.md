@@ -19,7 +19,7 @@ Their rendering/camera implementations and the click-GUI/keybind system still ne
 - Fabric Loom: 1.17 line
 - Gradle: 9.5.1
 - Java: 25
-- Official Mojang mappings (Yarn is no longer the supported mapping set for 26.1+)
+- Minecraft 26.2 unobfuscated environment (no separate mappings dependency)
 
 ## Build
 
