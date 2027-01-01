@@ -10,7 +10,7 @@ public final class BananaClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Bananaclient loaded. Welcome to the banana gang!");
+        LOGGER.info("Loading Bananaclient for Minecraft 26.2");
         ModuleRegistry.registerDefaults();
         ClientKeybinds.register();
     }

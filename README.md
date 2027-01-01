@@ -1,71 +1,58 @@
 # Bananaclient
 
-Starter project for a client-side Fabric mod targeting **Minecraft Java 26.2**.
+Bananaclient is a client-side Fabric mod project for Minecraft Java 26.2.
 
-## Current status
+## Click GUI
 
-This is a clean project scaffold, not a finished cheat client. It registers three placeholder modules:
-- ESP
-- X-Ray
-- Freecam
+Press **Right Shift** to open the Click GUI. The interface contains categories for Combat, Movement, Render, Player, World, Misc, HUD, Client, Keybinds and Config.
 
-Their rendering/camera implementations and the click-GUI/keybind system still need to be added and tested against the exact 26.2 client.
+The GUI supports:
+- Category navigation
+- Module list and details pages
+- Paging through module lists
+- Enable/disable controls for implemented modules
+- A keybind reference
+- Saving and resetting configuration
 
-## Toolchain
+## What currently works
 
-- Minecraft: 26.2
-- Fabric Loader: 0.19.3
-- Fabric API: 0.161.2+26.2
-- Fabric Loom: 1.17 line
-- Gradle: 9.5.1
-- Java: 25
-- Minecraft 26.2 unobfuscated environment (no separate mappings dependency)
+The following modules change real Minecraft client settings:
+- **Max Brightness** — sets the vanilla brightness option to its maximum value.
+- **No Vignette** — disables the vanilla vignette option.
+- **Reduce Darkness** — sets the vanilla darkness-effect scale to zero.
 
-## Build
+Enabled module states are stored in `config/bananaclient.properties`.
 
-Install JDK 25 and Gradle 9.5.1, then run:
+## Planned modules
 
-```bash
-gradle build
-```
-
-The mod jar will be in `build/libs/`. Put it in the Minecraft `mods` folder together with the matching Fabric API jar.
-
-## GitHub
-
-Create an empty GitHub repository named `Bananaclient`, then from this folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial Bananaclient Fabric scaffold"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/Bananaclient.git
-git push -u origin main
-```
-
-## Multiplayer note
-
-This is a client-side mod. Server rules and anti-cheat systems still apply; client-side features do not bypass server permissions or protections. Use it only where permitted.
-
-## License
-
-MIT
-
+ESP, X-Ray, Freecam, combat, movement automation, HUD overlays and other entries are shown in the GUI as **PLANNED**. Their game logic is not implemented in this starter release; toggling a planned item does not affect gameplay. The GUI intentionally labels them so they are not mistaken for finished features.
 
 ## Keybinds
 
-The current build registers these entries under **Options -> Controls -> Key Binds -> Bananaclient**:
-
-| Module | Default key |
-| --- | --- |
+| Action | Default key |
+|---|---|
+| Open Click GUI | Right Shift |
 | Toggle ESP | J |
 | Toggle X-Ray | X |
 | Toggle Freecam | F |
 
-Change them in Minecraft's normal Controls screen. These keybinds currently toggle the module state and log ON/OFF in the game log. The ESP, X-Ray, and Freecam feature implementations are still placeholders.
+Change key assignments in **Options → Controls → Key Binds → Bananaclient**.
 
+## Build
 
-## Opening the GUI
+Toolchain used for Minecraft 26.2:
+- Java 25
+- Fabric Loader 0.19.3
+- Fabric Loom 1.17 line
+- Gradle 9.5.1
+- Fabric API 0.161.2+26.2
 
-Press **Right Shift** in-game to open the Bananaclient screen. The screen has buttons for toggling ESP, X-Ray, and Freecam module states. You can change the GUI key in **Options -> Controls -> Key Binds -> Bananaclient**.
+GitHub Actions runs the build on pushes to `main`. Download the JAR from the successful workflow run's **Artifacts** section and place it in the Minecraft `mods` folder together with the matching Fabric API.
+
+## Multiplayer
+
+These client options run locally. Server rules still apply. The planned ESP, X-Ray and Freecam entries do not bypass server permissions, anti-cheat checks or restrictions.
+
+## License
+
+MIT

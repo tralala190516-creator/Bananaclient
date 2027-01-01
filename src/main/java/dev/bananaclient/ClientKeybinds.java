@@ -7,7 +7,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
-/** Keybinds for opening the GUI and toggling modules. */
+/** Keybinds for the Bananaclient Click GUI and quick module toggles. */
 public final class ClientKeybinds {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(
@@ -57,21 +57,21 @@ public final class ClientKeybinds {
                 }
             }
 
-            while (toggleEsp.consumeClick()) toggleModule("ESP");
-            while (toggleXray.consumeClick()) toggleModule("X-Ray");
-            while (toggleFreecam.consumeClick()) toggleModule("Freecam");
+            while (toggleEsp.consumeClick()) toggleModule("esp");
+            while (toggleXray.consumeClick()) toggleModule("xray");
+            while (toggleFreecam.consumeClick()) toggleModule("freecam");
         });
     }
 
-    private static void toggleModule(String name) {
-        ClientModule module = ModuleRegistry.get(name);
-        if (module == null) {
-            BananaClient.LOGGER.warn("Could not find module: {}", name);
+    private static void toggleModule(String id) {
+        ClientModule module = ModuleRegistry.get(id);
+        if (module == null) return;
+
+        if (!module.isImplemented()) {
+            BananaClient.LOGGER.info("{} is listed as planned; its gameplay implementation is not ready yet.", module.name());
             return;
         }
 
         module.setEnabled(!module.isEnabled());
-        BananaClient.LOGGER.info("{}: {}", module.name(),
-                module.isEnabled() ? "ON" : "OFF");
     }
 }
