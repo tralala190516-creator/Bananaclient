@@ -5,11 +5,15 @@ pluginManagement {
         mavenCentral()
     }
 }
+
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    // Fabric Loom adds its own remapped-mod repository to the project.
+    // PREFER_PROJECT avoids the repository-mode error shown in the Actions log.
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
         maven { url = 'https://maven.fabricmc.net/' }
         mavenCentral()
     }
 }
+
 rootProject.name = 'Bananaclient'
